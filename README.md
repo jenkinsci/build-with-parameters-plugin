@@ -31,6 +31,10 @@ For example:
 ```
 
 
+## Custom parameter types and URL values
+
+Parameter types from other plugins, such as Validating String Parameter or Active Choices, are rendered with their own controls. A value supplied in the URL is passed to the definition's `copyWithDefaultValue`. If the definition cannot create a copy with the supplied string value, the parameter is shown as a plain textbox prefilled with that value instead. The textbox does not behave like the native control: live validation is lost (the value is still validated on submit), and controls such as checkboxes are replaced. Leave the parameter out of the URL to keep the native control.
+
 ## Build
 
 Run `mvn test` to execute the tests, or `mvn package` to build the plugin HPI in `target/`.

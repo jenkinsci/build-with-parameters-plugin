@@ -580,6 +580,31 @@ class BuildWithParametersActionTest {
     }
 
     @Test
+    void rejectsInvalidValueAfterValidatingStringUrlPrefill() throws Exception {
+        FreeStyleProject project = j.createFreeStyleProject();
+        project.addProperty(new ParametersDefinitionProperty(validatingIpParameter()));
+
+        try (WebClient wc = j.createWebClient()) {
+            wc.getOptions().setThrowExceptionOnFailingStatusCode(false);
+            HtmlPage page = wc.getPage(project, "parambuild?ip=10.10.10.10");
+            HtmlInput input = (HtmlInput) page.getByXPath("//input[@name='ip']"
+                    + " | //div[@name='parameter'][input[@name='name' and @value='ip']]//input[@name='value']").get(0);
+            assertEquals("10.10.10.10", input.getValue());
+            input.setValue("not-an-ip");
+
+            HtmlForm form = page.getFormByName("config");
+            DomElement submit = page.createElement("button");
+            submit.setAttribute("type", "submit");
+            form.appendChild(submit);
+            HtmlPage response = submit.click();
+            assertTrue(response.getWebResponse().getStatusCode() >= 400);
+        }
+
+        assertNull(project.getLastBuild());
+        assertNull(j.jenkins.getQueue().getItem(project));
+    }
+
+    @Test
     void invalidValidatingStringValueInUrlDoesNotPreventConfirmationForm() throws Exception {
         FreeStyleProject project = j.createFreeStyleProject();
         project.addProperty(new ParametersDefinitionProperty(validatingIpParameter()));
