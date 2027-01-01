@@ -108,14 +108,14 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>parameter-separator</artifactId>
-            <version>258.vc2a_4c51b_de4c</version>
+            <version>362.v320cccb_33c3a_</version>
             <type>hpi</type>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>parameter-separator</artifactId>
-            <version>258.vc2a_4c51b_de4c</version>
+            <version>362.v320cccb_33c3a_</version>
             <type>jar</type>
             <scope>test</scope>
         </dependency>
